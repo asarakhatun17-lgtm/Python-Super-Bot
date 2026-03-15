@@ -1,0 +1,34 @@
+import wikipedia
+
+# Wikipedia ko English mein set kar rahe hain
+wikipedia.set_lang("en")
+
+print("🤖 Super Chatbot Ready! (Bahar aane ke liye 'bye' type karein)")
+
+while True:
+    # User ka input lena
+    user_input = input("Asra: ").lower()
+
+    # Pehle normal baatein check karega
+    if user_input == 'bye':
+        print("🤖 Chatbot: Bye meri CEO! 👋")
+        break
+    elif user_input in ['hi', 'hello', 'hey']:
+        print("🤖 Chatbot: Hello Boss! Kahiye, aaj kya dhoondhna hai?")
+    elif 'naam' in user_input or 'name' in user_input:
+        print("🤖 Chatbot: Main Asra ka banaya hua Super Bot hoon! 😎")
+        
+    # Agar normal baat nahi hai, toh duniya ka knowledge dhoondhega!
+    else:
+        print("🤖 Chatbot dhoondh raha hai...")
+        try:
+            # Wikipedia se siraf 2 line ka answer nikalna
+            answer = wikipedia.summary(user_input, sentences=2 , auto_suggest=False)
+            print(f"🤖 Chatbot: {answer}")
+            
+        except wikipedia.exceptions.DisambiguationError:
+            print("🤖 Chatbot: Yeh topic thoda bada hai, please aur clearly batao!")
+        except wikipedia.exceptions.PageError:
+            print("🤖 Chatbot: Sorry Boss, mujhe iske baare mein nahi pata. 😔")
+        except Exception:
+            print("🤖 Chatbot: Hmm... kuch gadbad ho gayi, shayad internet nahi chal raha!")
